@@ -1,0 +1,87 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #090b10;
+  color: #f7f7fb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #1a2438 0, #090b10 55%);
+}
+
+.chat {
+  width: min(720px, calc(100% - 32px));
+  height: min(760px, calc(100vh - 32px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: rgba(17, 20, 29, 0.96);
+  border: 1px solid #282d3b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid #282d3b;
+}
+
+h1 { margin: 2px 0 0; font-size: 22px; }
+.eyebrow { margin: 0; color: #8da2ff; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.messages {
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.messages article {
+  max-width: 82%;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #242936;
+}
+
+.messages article span {
+  display: block;
+  margin-bottom: 5px;
+  color: #aab2c5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.messages article p { margin: 0; white-space: pre-wrap; line-height: 1.55; }
+.messages .user { margin-left: auto; background: #4c5dc7; }
+.messages .user span { color: #dce1ff; }
+.empty { margin-top: 35%; text-align: center; color: #8d94a4; }
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #282d3b;
+}
+
+.composer label { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+input, button {
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+}
+
+input { width: 100%; padding: 13px 14px; background: #20242f; color: #fff; outline: none; }
+input:focus { box-shadow: 0 0 0 2px #7185ed; }
+button { cursor: pointer; }
+.composer button { padding: 12px 18px; background: #7185ed; color: white; font-weight: 700; }
+.clear { padding: 8px 10px; background: transparent; color: #aab2c5; border: 1px solid #34394a; }
+.error { margin: 12px 20px 0; padding: 10px 12px; border-radius: 8px; background: #4c2027; color: #ffb5bd; }

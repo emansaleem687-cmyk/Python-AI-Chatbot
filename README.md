@@ -4,6 +4,7 @@ A simple command-line chatbot built with Python. It uses the Groq API through th
 
 ## Features
 - Chat with an AI model from your terminal
+- Use a browser-based chat interface
 - Remembers earlier messages in the conversation
 - Customizable personality through the system message
 - Type `quit` to exit
@@ -41,6 +42,11 @@ A simple command-line chatbot built with Python. It uses the Groq API through th
    ```
    python chatbot.py
    ```
+   Or start the web interface:
+   ```
+   python app.py
+   ```
+   Then open `http://127.0.0.1:5000`.
 
 ## Example
 ```
@@ -57,7 +63,6 @@ Never upload your API key to GitHub. This project reads it from an environment v
 ## Ideas for future improvements
 - Stream replies word by word
 - Save chat history to a file
-- Add a web interface with Streamlit or Flask
 
 ## Author
 Eman Saleem
