@@ -6,6 +6,15 @@ A conversational AI chatbot with a command-line interface and a Flask web interf
 
 The project sends user messages to an LLM through Groq's OpenAI-compatible endpoint and keeps the full conversation history so the model can handle follow-up questions. It is built to be simple, readable, and easy to extend.
 
+## Demo
+
+<p align="center">
+<img width="952" height="872" alt="Screenshot 2026-12-22 132506" src="https://github.com/user-attachments/assets/d907bdff-a977-49b0-9f4d-38fe4be419d5" />
+
+<p align="center">
+<img width="916" height="817" alt="Screenshot 2026-12-22 133431" src="https://github.com/user-attachments/assets/15b406b9-c7b6-4a56-876e-78254fc27b8f" />
+
+
 ## Features
 
 - Dual interfaces: terminal chat and browser-based chat
