@@ -1,68 +1,90 @@
 # Python AI Chatbot
 
-A simple command-line chatbot built with Python. It uses the Groq API through the OpenAI Python library and remembers the conversation, so follow-up questions work.
+A conversational AI chatbot with a command-line interface and a Flask web interface, powered by large language models served through the Groq API.
+
+## Overview
+
+The project sends user messages to an LLM through Groq's OpenAI-compatible endpoint and keeps the full conversation history so the model can handle follow-up questions. It is built to be simple, readable, and easy to extend.
 
 ## Features
-- Chat with an AI model from your terminal
-- Use a browser-based chat interface
-- Remembers earlier messages in the conversation
-- Customizable personality through the system message
-- Type `quit` to exit
 
-## Tech used
-- Python 3.11
-- OpenAI Python library (pointed at Groq's API)
-- Model: `openai/gpt-oss-20b`
+- Dual interfaces: terminal chat and browser-based chat
+- Multi-turn conversation memory
+- Configurable system prompt for custom personas and use cases
+- Graceful handling of API and network errors
+- Secrets loaded from environment variables, never from source code
 
-## Setup
+## Tech Stack
 
-1. Clone the repo:
-   ```
-   git clone https://github.com/YOUR-USERNAME/chatbot.git
-   cd chatbot
-   ```
+| Layer | Technology |
+|---|---|
+| Language | Python 3.11 |
+| Web framework | Flask |
+| LLM access | Groq API via the OpenAI Python SDK |
+| Model | `openai/gpt-oss-20b` |
 
-2. Create and activate a virtual environment:
-   ```
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
+## Project Structure
 
-3. Install dependencies:
-   ```
-   python -m pip install -r requirements.txt
-   ```
-
-4. Get a free API key from [console.groq.com/keys](https://console.groq.com/keys) and set it (PowerShell):
-   ```
-   $env:GROQ_API_KEY="your-key-here"
-   ```
-
-5. Run the chatbot:
-   ```
-   python chatbot.py
-   ```
-   Or start the web interface:
-   ```
-   python app.py
-   ```
-   Then open `http://127.0.0.1:5000`.
-
-## Example
 ```
-You: Hi, how are you?
-Bot: I'm doing well, thanks for asking! How can I help you today?
+Python-AI-Chatbot/
+├── app.py              # Flask web application
+├── chatbot.py          # Command-line chatbot
+├── templates/          # HTML templates
+├── static/             # Front-end assets
+├── requirements.txt
+└── README.md
 ```
 
-## Customize
-Change the `system` message in `chatbot.py` to give the bot a different role, such as a study helper or a tutor for a subject you're learning.
+## Quick Start
 
-## Note
-Never upload your API key to GitHub. This project reads it from an environment variable, so the key stays out of the code.
+```bash
+git clone https://github.com/emansaleem687-cmyk/Python-AI-Chatbot.git
+cd Python-AI-Chatbot
 
-## Ideas for future improvements
-- Stream replies word by word
-- Save chat history to a file
+python -m venv .venv
+# Windows:      .venv\Scripts\Activate.ps1
+# macOS/Linux:  source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Set your Groq API key ([get one here](https://console.groq.com/keys)):
+
+```bash
+# Windows (PowerShell)
+$env:GROQ_API_KEY="your-key"
+
+# macOS / Linux
+export GROQ_API_KEY="your-key"
+```
+
+Run the app:
+
+```bash
+python chatbot.py   # CLI
+python app.py       # Web UI at http://127.0.0.1:5000
+```
+
+## Configuration
+
+| Setting | Location | Description |
+|---|---|---|
+| `GROQ_API_KEY` | Environment variable | Groq API key (required) |
+| Model name | `chatbot.py`, `app.py` | Any chat model available on Groq |
+| System prompt | `chatbot.py`, `app.py` | Controls the assistant's behavior and tone |
+
+## Security
+
+API keys are read from the environment and are never committed to the repository. If a key is exposed, revoke it in the Groq console and generate a new one.
+
+## Roadmap
+
+- [ ] Streaming responses
+- [ ] Persistent chat history
+- [ ] Document-based question answering
+- [ ] Cloud deployment
 
 ## Author
-Eman Saleem
+
+**Eman Saleem**
+[GitHub](https://github.com/YOUR-USERNAME)
