@@ -7,8 +7,7 @@ from chatbot import create_client
 
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "development-only-secret")
-
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 SYSTEM_MESSAGE = {
     "role": "system",
     "content": "You are a helpful and friendly assistant.",
